@@ -1,0 +1,10 @@
+name: convnext2
+tile_size: ${tile_size}
+params:
+  _target_: feature_extractors.TimmExtractor
+  model_name: timm/convnextv2_huge.fcmae_ft_in22k_in1k_512
+  device: ${device}
+  out_ind: 1
+  post_scale: True
+
+# https://huggingface.co/timm/convnextv2_huge.fcmae_ft_in22k_in1k_512

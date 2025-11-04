@@ -1,0 +1,7 @@
+name: random
+tile_size: ${tile_size}
+params:
+  _target_: feature_extractors.RandomKernels
+  projections: [[128,1]]
+  patch_size: 5
+  device: ${device}

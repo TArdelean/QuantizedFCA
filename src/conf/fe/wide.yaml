@@ -1,0 +1,6 @@
+name: wide
+tile_size: ${tile_size}
+params:
+  _target_: feature_extractors.WideResnetExtractor
+  post_scale: True
+  device: ${device}

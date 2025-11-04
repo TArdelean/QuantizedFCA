@@ -1,0 +1,7 @@
+name: live
+data_manager:
+  _target_: data_loaders.LiveVideoFeed
+  camera: 0
+  crop: 20  # px of output image
+  anomaly_threshold: 1.5
+  image_size: ${image_size}

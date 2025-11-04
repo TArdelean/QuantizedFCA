@@ -1,0 +1,8 @@
+name: dtd-synthetic
+data_manager:
+  _target_: data_loaders.StandardFormatDataset
+  data_dir: ${hydra:runtime.cwd}/datasets/DTD-Synthetic
+  out_dir: ${hydra:runtime.output_dir}
+  paddings: [32]
+  resize: 320
+  objects: ['Blotchy_099', 'Marbled_078', 'Mesh_114', 'Stratified_154', 'Woven_068', 'Woven_125', 'Fibrous_183', 'Matted_069', 'Perforated_037', 'Woven_001', 'Woven_104', 'Woven_127']

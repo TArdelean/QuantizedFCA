@@ -1,0 +1,6 @@
+name: dino
+tile_size: ${tile_size}
+params:
+  _target_: feature_extractors.DinoV2Extractor
+  post_scale: False
+  device: ${device}

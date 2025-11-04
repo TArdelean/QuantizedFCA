@@ -1,0 +1,29 @@
+name: base
+device: cuda
+image_size: original
+tile_size: [9, 9]
+profiler: "delta_t"  # delta_t, torch, torch_stack
+
+defaults:
+  - _self_
+  - fe: wide
+  - sc: qfca
+  - dataset: mvtec
+
+hydra:
+  job:
+    chdir: True
+    config:
+      override_dirname:
+        exclude_keys:
+          - dataset.name
+          - dataset
+          - fe.name
+          - sc.name
+          - fe
+          - sc
+  run:
+    dir: ./outputs/${dataset.name}_${fe.name}_${sc.name}_${now:%Y-%m-%d}_${now:%H-%M-%S}
+  sweep:
+    dir: ./outputs/${name}_${now:%Y-%m-%d}_${now:%H-%M-%S}/${dataset.name}_${fe.name}_${sc.name}
+    subdir: ${hydra.job.override_dirname}
